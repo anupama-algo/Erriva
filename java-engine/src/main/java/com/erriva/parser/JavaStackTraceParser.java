@@ -46,6 +46,13 @@ public final class JavaStackTraceParser {
                 continue;
             }
 
+            // Stop before parsing frames belonging to nested exceptions.
+            if (exceptionType != null
+                    && (trimmedLine.startsWith("Caused by:")
+                    || trimmedLine.startsWith("Suppressed:"))) {
+                break;
+            }
+
             if (exceptionType == null) {
 
                 Matcher headerMatcher =

@@ -267,4 +267,28 @@ class JavaStackTraceParserTest {
         assertEquals("Thread.java", frame.getFileName());
         assertEquals(1583, frame.getLineNumber());
     }
+
+    @Test
+    void shouldKeepOnlyPrimaryExceptionFrames() {
+        String trace = """
+                java.lang.RuntimeException: Main failure
+                    at com.example.Main.run(Main.java:10)
+                Suppressed: java.io.IOException: Close failed
+                    at com.example.Resource.close(Resource.java:20)
+                Caused by: java.lang.IllegalStateException: Root cause
+                    at com.example.Worker.execute(Worker.java:30)
+                """;
+
+        ErrorContext context = parser.parse(trace);
+
+        assertEquals("java.lang.RuntimeException",
+                context.getExceptionType());
+        assertEquals(1, context.getFrameCount());
+
+        StackTraceFrame frame = context.getFirstFrame();
+
+        assertEquals("com.example.Main", frame.getClassName());
+        assertEquals("run", frame.getMethodName());
+        assertEquals(10, frame.getLineNumber());
+    }
 }
