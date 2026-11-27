@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Erriva — Java Error Explainer",
+  "version": "1.0.0",
+  "description": "Understand Java compiler errors and runtime exceptions with clear explanations and debugging guidance. Works offline.",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Open Erriva"
+  }
+}

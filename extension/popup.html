@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erriva — Java Error Explainer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-mark">E</div>
+        <div>
+          <h1>Erriva</h1>
+          <p>Understand the error. Find the way forward.</p>
+        </div>
+      </div>
+      <span class="offline-label">OFFLINE</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">JAVA ERROR ASSISTANT</p>
+      <h2>What went wrong?</h2>
+      <p>Paste a compiler error or runtime stack trace. We'll help you understand it.</p>
+    </section>
+
+    <section class="input-section">
+      <label for="error-input">YOUR ERROR MESSAGE</label>
+      <textarea
+        id="error-input"
+        placeholder="Paste your Java error message or stack trace here..."
+        spellcheck="false"
+      ></textarea>
+      <div class="input-footer">
+        <span id="character-count">0 / 100000</span>
+        <button id="clear-button" class="text-button" type="button">Clear</button>
+      </div>
+      <button id="analyze-button" class="primary-button" type="button">
+        Analyze error
+      </button>
+      <p id="validation-message" class="validation-message" role="alert"></p>
+    </section>
+
+    <section id="result-section" class="result-section" hidden>
+      <div id="result-content"></div>
+    </section>
+
+    <footer>
+      <span>Made for Java learners.</span>
+      <span>Private by design.</span>
+    </footer>
+  </main>
+  <script src="js/diagnostic-engine.js"></script>
+  <script src="js/popup.js"></script>
+</body>
+</html>
