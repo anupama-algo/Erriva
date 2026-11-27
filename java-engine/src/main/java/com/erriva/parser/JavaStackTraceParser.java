@@ -12,10 +12,13 @@ import java.util.regex.Pattern;
 public final class JavaStackTraceParser {
 
     private static final Pattern EXCEPTION_HEADER = Pattern.compile(
-            "^(?:Exception in thread \"[^\"]+\"\\s+)?"
-            + "([\\w$]+(?:\\.[\\w$]+)*(?:Exception|Error))"
-            + "(?::\\s*(.*))?$"
-    );
+        "^(?:Exception in thread \"[^\"]+\"\\s+)?"
+        + "([\\p{javaJavaIdentifierStart}]"
+        + "[\\p{javaJavaIdentifierPart}]*(?:\\."
+        + "[\\p{javaJavaIdentifierStart}]"
+        + "[\\p{javaJavaIdentifierPart}]*)*)"
+        + "(?::\\s*(.*))?$"
+);
 
     private static final Pattern STACK_FRAME = Pattern.compile(
             "^at\\s+(.+)\\.([^.(]+)\\(([^()]*)\\)$"

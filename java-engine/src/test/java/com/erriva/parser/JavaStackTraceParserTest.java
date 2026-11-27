@@ -291,4 +291,43 @@ class JavaStackTraceParserTest {
         assertEquals("run", frame.getMethodName());
         assertEquals(10, frame.getLineNumber());
     }
+
+    @Test
+    void shouldParseCustomThrowableName() {
+        String trace = """
+                com.example.PaymentFailure: Payment was rejected
+                    at com.example.PaymentService.process(PaymentService.java:42)
+                """;
+
+        ErrorContext context = parser.parse(trace);
+
+        assertEquals("com.example.PaymentFailure",
+                context.getExceptionType());
+        assertEquals("Payment was rejected",
+                context.getExceptionMessage());
+        assertEquals(1, context.getFrameCount());
+
+        StackTraceFrame frame = context.getFirstFrame();
+
+        assertEquals("com.example.PaymentService",
+                frame.getClassName());
+        assertEquals("process", frame.getMethodName());
+        assertEquals(42, frame.getLineNumber());
+    }
+
+    @Test
+    void shouldParseThrowableBaseType() {
+        String trace = """
+                java.lang.Throwable: Base throwable
+                    at com.example.Main.run(Main.java:15)
+                """;
+
+        ErrorContext context = parser.parse(trace);
+
+        assertEquals("java.lang.Throwable",
+                context.getExceptionType());
+        assertEquals("Base throwable",
+                context.getExceptionMessage());
+        assertEquals(1, context.getFrameCount());
+    }
 }
